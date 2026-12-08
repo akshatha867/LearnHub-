@@ -1,0 +1,26 @@
+export const RESPONSE = {
+  SUCCESS: {
+    code: 200,
+    message: "Everything worked as expected",
+  },
+  ERROR: {
+    code: 500,
+    message: "Something went wrong",
+  },
+  REQUIRED: {
+    code: 201,
+    message: " is required",
+  },
+  INVALID: {
+    code: 300,
+    message: " is invalid",
+  },
+  ALREADY_EXISTS: {
+    code: 301,
+    message: "Already exists",
+  },
+  ACCESS_DENIED: {
+    code: 404,
+    message: "Access denied",
+  },
+};
