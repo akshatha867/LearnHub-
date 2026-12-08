@@ -17,7 +17,7 @@ export const RESPONSE = {
   },
   ALREADY_EXISTS: {
     code: 301,
-    message: "Already exists",
+    message: " already exists",
   },
   ACCESS_DENIED: {
     code: 404,

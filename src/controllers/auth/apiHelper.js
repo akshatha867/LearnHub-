@@ -6,7 +6,10 @@
 //then we create a document in the collection
 
 import { Router } from "express";
+import studentRegister from "./studentRegister.js";
 
 let router=Router();
+router.use("/studentRegister",studentRegister);
+
 
 export default router;

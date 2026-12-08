@@ -9,6 +9,7 @@ let app = express();
 let PORT = process.env.PORT || 8000;
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 routes(app);
 ConnectDB();
 app.listen(PORT, () => {
