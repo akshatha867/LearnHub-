@@ -4,6 +4,7 @@ import { RESPONSE } from "../../config/global.js";
 import userModel from "../../model/userModel.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import { STATUS } from "../../config/constant.js";
 
 let router = Router();
 
@@ -20,12 +21,19 @@ export default router.post("/", async (req, res) => {
     let userData = await userModel.findOne({ email: email });
 
     if (userData && (await bcrypt.compare(password, userData.password))) {
+      if (userData.status !== STATUS.ACTIVE) {
+        return send(res, setErrMsg(RESPONSE.ACCESS_DENIED, "Account"));
+      }
+
       let token = jwt.sign(
         {
           user_id: userData._id,
           role: userData.role,
         },
         process.env.SECRET_KEY,
+        {
+          expiresIn:"7d"
+        }
       );
       return send(res, RESPONSE.SUCCESS, token);
     } else {

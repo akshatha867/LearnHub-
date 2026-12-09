@@ -21,6 +21,10 @@ export const RESPONSE = {
   },
   ACCESS_DENIED: {
     code: 404,
-    message: "Access denied",
+    message: "access denied",
+  },
+  NOT_FOUND: {
+    code: 101,
+    message: " not found",
   },
 };
