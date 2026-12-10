@@ -9,7 +9,7 @@ export const RESPONSE = {
   },
   REQUIRED: {
     code: 201,
-    message: " is required",
+    message: "is required",
   },
   INVALID: {
     code: 300,
