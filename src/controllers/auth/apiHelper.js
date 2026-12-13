@@ -6,6 +6,6 @@ import adminRegister from "./adminRegister.js";
 let router = Router();
 router.use("/studentRegister", studentRegister);
 router.use("/login", login);
-router.use("/adminRegister",adminRegister);
+router.use("/adminRegister", adminRegister);
 
 export default router;
