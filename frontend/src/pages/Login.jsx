@@ -6,16 +6,17 @@ import { base_url } from "../utils/constants.js";
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState();
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
     try {
       let response = await axios.post(`${base_url}/api/auth/login`, {
         email: email,
         password: password,
       });
-      console.log("Login Response", response);
+
       let responseCode = response.data.responseCode;
       if (responseCode !== 200) {
         setError(response.data.responseMessage);
@@ -23,9 +24,9 @@ function Login() {
       }
       let userToken = response.data.responseData;
       localStorage.setItem("user-token", userToken);
-      console.log("User token:", userToken);
-    } catch (error) {
-      console.log("Login error", error);
+    } catch (err) {
+      setError(err.message);
+      console.log("Login error", err);
     }
   };
 
@@ -57,7 +58,7 @@ function Login() {
           onChange={(e) => setPassword(e.target.value)}
         />
       </div>
-
+      {error && <p className="error-text">{error}</p>}
       <button className="btn">Login </button>
     </form>
   );
