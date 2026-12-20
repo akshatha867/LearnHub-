@@ -6,6 +6,7 @@ import { base_url } from "../utils/constants.js";
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -14,11 +15,15 @@ function Login() {
         email: email,
         password: password,
       });
-      console.log(
-        "Login Response",
-        response.data.responseCode,
-        response.data.responseMessage,
-      );
+      console.log("Login Response", response);
+      let responseCode = response.data.responseCode;
+      if (responseCode !== 200) {
+        setError(response.data.responseMessage);
+        return;
+      }
+      let userToken = response.data.responseData;
+      localStorage.setItem("user-token", userToken);
+      console.log("User token:", userToken);
     } catch (error) {
       console.log("Login error", error);
     }
