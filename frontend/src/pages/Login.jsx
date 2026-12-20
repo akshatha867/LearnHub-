@@ -1,13 +1,27 @@
 import React, { useState } from "react";
 import "./Login.css";
+import axios from "axios";
+import { base_url } from "../utils/constants.js";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  let handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Submitted");
+    try {
+      let response = await axios.post(`${base_url}/api/auth/login`, {
+        email: email,
+        password: password,
+      });
+      console.log(
+        "Login Response",
+        response.data.responseCode,
+        response.data.responseMessage,
+      );
+    } catch (error) {
+      console.log("Login error", error);
+    }
   };
 
   return (
