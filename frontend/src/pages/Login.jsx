@@ -1,12 +1,15 @@
 import React, { useState } from "react";
 import "./Login.css";
 import axios from "axios";
-import { base_url } from "../utils/constants.js";
+import { base_url, ROLE } from "../utils/constants.js";
+import { jwtDecode } from "jwt-decode";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,6 +27,17 @@ function Login() {
       }
       let userToken = response.data.responseData;
       localStorage.setItem("user-token", userToken);
+      let decoded = jwtDecode(userToken);
+
+      if (decoded.role === ROLE.ADMIN) {
+        navigate("/adminDashboard");
+      } else if (decoded.role === ROLE.INSTRUCTOR) {
+        navigate("/instructorDashboard");
+      } else if (decoded.role === ROLE.STUDENT) {
+        navigate("/studentDashboard");
+      } else {
+        setError("Role not recognised");
+      }
     } catch (err) {
       setError(err.message);
       console.log("Login error", err);
