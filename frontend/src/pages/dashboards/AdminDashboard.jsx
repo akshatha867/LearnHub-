@@ -1,4 +1,5 @@
 import React from "react";
+import LogoutButton from "../../components/LogoutButton";
 
 function AdminDashboard() {
   return (
@@ -8,6 +9,7 @@ function AdminDashboard() {
         <p className="mt-1 text-sm text-slate-500">
           Your content will appear here.
         </p>
+        <LogoutButton />
       </div>
     </div>
   );
