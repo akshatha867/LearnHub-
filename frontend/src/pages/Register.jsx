@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { base_url } from "../utils/constants.js";
+import axios from "axios";
 
 function Register() {
   const [name, setName] = useState("");
@@ -7,6 +10,33 @@ function Register() {
   const [password, setPassword] = useState("");
   const [phoneNo, setPhoneNo] = useState("");
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    try {
+      let response = await axios.post(`${base_url}/api/auth/studentRegister`, {
+        name: name,
+        email: email,
+        password: password,
+        phoneNo: phoneNo,
+      });
+
+      let responseCode = response.data.responseCode;
+      if (responseCode !== 200) {
+        setError(response.data.responseMessage);
+        return;
+      }
+      setSuccess("Registration successful!!Please log in..");
+      setTimeout(() => {
+        navigate("/login");
+      }, 5000);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
 
   return (
     // ===== Page: two columns on desktop, one column on phone =====
@@ -76,7 +106,10 @@ function Register() {
           </div>
 
           {/* ----- Form card ----- */}
-          <form className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <form
+            className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+            onSubmit={handleSubmit}
+          >
             {/* Heading */}
             <h1 className="text-2xl font-bold text-slate-900">
               Create your account
@@ -167,6 +200,13 @@ function Register() {
                 special character (# ? ! @ $ % ^ & * -).
               </p>
             </div>
+
+            {/*---success message----*/}
+            {success && (
+              <p className="mt-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+                {success}
+              </p>
+            )}
 
             {/* ----- Error message ----- */}
             {error && (
