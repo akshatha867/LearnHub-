@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { base_url } from "../utils/constants.js";
 import axios from "axios";
+import { Eye, EyeOff } from "lucide-react";
 
 function Register() {
   const [name, setName] = useState("");
@@ -11,6 +12,7 @@ function Register() {
   const [phoneNo, setPhoneNo] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -32,7 +34,7 @@ function Register() {
       setSuccess("Registration successful!!Please log in..");
       setTimeout(() => {
         navigate("/login");
-      }, 5000);
+      }, 2000);
     } catch (err) {
       setError(err.message);
     }
@@ -186,15 +188,25 @@ function Register() {
               >
                 Password
               </label>
-              <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Create a strong password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 placeholder-slate-400 transition focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100"
-              />
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  id="password"
+                  name="password"
+                  placeholder="Create a strong password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 bg-white pl-3.5 pr-12 py-2.5 text-slate-900 placeholder-slate-400 transition focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute inset-y-0 right-0 px-3.5 text-slate-500 hover:text-slate-700"
+                >
+                  {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                </button>
+              </div>
               <p className="mt-1.5 text-xs text-slate-500">
                 Min 8 characters: a capital, a small letter, a number and a
                 special character (# ? ! @ $ % ^ & * -).
