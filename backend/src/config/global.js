@@ -25,7 +25,7 @@ export const RESPONSE = {
   },
   NOT_FOUND: {
     code: 101,
-    message: " not found",
+    message: "not found",
   },
   ALL_FIELDS: {
     code: 204,
