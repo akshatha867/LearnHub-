@@ -1,9 +1,11 @@
 import authApiHandler from "./src/controllers/auth/apiHelper.js";
 import profileHandler from "./src/controllers/profile/apiHelper.js";
+import adminHandler from "./src/controllers/admin/apiHelper.js";
 
 const routes = (app) => {
   app.use("/api/auth", authApiHandler);
-  app.use("/api/profile",profileHandler);
+  app.use("/api/profile", profileHandler);
+  app.use("/api/admin", adminHandler);
 };
 
 export default routes;

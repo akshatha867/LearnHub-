@@ -27,4 +27,8 @@ export const RESPONSE = {
     code: 101,
     message: " not found",
   },
+  ALL_FIELDS: {
+    code: 204,
+    message: "Please fill all fields",
+  },
 };
