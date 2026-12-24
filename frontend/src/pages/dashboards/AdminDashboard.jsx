@@ -1,5 +1,6 @@
 import React from "react";
 import LogoutButton from "../../components/LogoutButton";
+import AddInstructor from "../../components/AddInstructor";
 
 function AdminDashboard() {
   return (
@@ -11,6 +12,7 @@ function AdminDashboard() {
         </p>
         <LogoutButton />
       </div>
+      <AddInstructor />
     </div>
   );
 }
