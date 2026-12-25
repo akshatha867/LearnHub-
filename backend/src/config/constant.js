@@ -15,6 +15,14 @@ export const COURSE_STATUS = {
   REJECTED: 4,
 };
 
+export const DIFFICULTY = ["Beginner", "Intermediate", "Advanced"];
+export const CATEGORY = [
+  "Web Development",
+  "Programming",
+  "Data Science",
+  "Design",
+  "Business",
+];
 
 export const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
 export const PHONEREGEX = /^(\+91|\+91\-|0)?[789]\d{9}$/;

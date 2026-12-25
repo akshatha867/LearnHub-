@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { COURSE_STATUS } from "../config/constant.js";
+import { CATEGORY, COURSE_STATUS, DIFFICULTY } from "../config/constant.js";
 
 const courseSchema = new mongoose.Schema(
   {
@@ -21,12 +21,12 @@ const courseSchema = new mongoose.Schema(
     category: {
       type: String,
       required: true,
-      trim: true,
+      enum: CATEGORY,
     },
     difficulty: {
       type: String,
       required: true,
-      enum: ["Beginner", "Intermediate", "Advanced"],
+      enum: DIFFICULTY,
     },
     instructor: {
       type: mongoose.Schema.ObjectId,
