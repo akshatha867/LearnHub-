@@ -27,7 +27,29 @@ function UsersList() {
   useEffect(() => {
     getUsers();
   }, []);
-  console.log(users);
+
+  let handleStatus = async (user) => {
+    try {
+      setError("");
+      let token = localStorage.getItem("user-token");
+      let newStatus = user.status === 1 ? 2 : 1;
+      let response = await axios.put(
+        `${base_url}/api/admin/userStatus/${user._id}`,
+        {
+          status: newStatus,
+        },
+        { headers: { Authorization: `Bearer ${token}` } },
+      );
+      if (response.data.responseCode === 200) {
+        getUsers();
+      } else {
+        setError(response.data.responseMessage);
+      }
+    } catch (err) {
+      setError(err.message);
+      console.log(err);
+    }
+  };
 
   return (
     // Card
@@ -62,8 +84,14 @@ function UsersList() {
                   {user.status === 1 ? "Active" : "Inactive"}
                 </td>
                 <td className="py-3">
-                  <button className="rounded-lg border border-slate-200 px-3 py-1 text-blue-600 hover:bg-slate-50">
-                    Deactivate
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleStatus(user);
+                    }}
+                    className="cursor-pointer rounded-lg border border-slate-200 px-3 py-1 text-blue-600 hover:bg-slate-50"
+                  >
+                    {user.status === 1 ? "Deactivate" : "Activate"}
                   </button>
                 </td>
               </tr>
