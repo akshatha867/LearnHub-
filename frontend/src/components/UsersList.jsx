@@ -53,43 +53,74 @@ function UsersList() {
 
   return (
     // Card
-    <div className="mt-6 w-full rounded-xl border border-slate-200 bg-white p-6">
-      <h2 className="text-xl font-semibold text-slate-900">Users</h2>
-      {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
+    <div className="w-full rounded-xl border border-slate-200 bg-white">
+      {/* Card heading */}
+      <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+        <div>
+          <h2 className="text-lg font-semibold text-slate-900">All users</h2>
+          <p className="text-sm text-slate-500">Instructors and students</p>
+        </div>
+        <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-600">
+          {users.length} total
+        </span>
+      </div>
+
+      {error && <p className="px-6 pt-4 text-sm text-red-700">{error}</p>}
 
       {/* Scrolls sideways on phones */}
-      <div className="mt-4 overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          {/* Column headings */}
-          <thead className="border-b border-slate-200 text-slate-500">
+      <div className="overflow-x-auto">
+        <table className="w-full whitespace-nowrap text-left text-sm">
+          <thead className="bg-slate-50 text-xs uppercase text-slate-500">
             <tr>
-              <th className="py-2 pr-4 font-medium">Name</th>
-              <th className="py-2 pr-4 font-medium">Email</th>
-              <th className="py-2 pr-4 font-medium">Role</th>
-              <th className="py-2 pr-4 font-medium">Status</th>
-              <th className="py-2 font-medium">Action</th>
+              <th className="px-6 py-3 font-medium">User</th>
+              <th className="px-6 py-3 font-medium">Role</th>
+              <th className="px-6 py-3 font-medium">Status</th>
+              <th className="px-6 py-3 text-right font-medium">Action</th>
             </tr>
           </thead>
 
-          {/* One row for each user */}
-          <tbody>
+          <tbody className="divide-y divide-slate-100">
             {users.map((user) => (
-              <tr key={user._id} className="border-b border-slate-100">
-                <td className="py-3 pr-4 text-slate-900">{user.name}</td>
-                <td className="py-3 pr-4">{user.email}</td>
-                <td className="py-3 pr-4">
+              <tr key={user._id} className="hover:bg-slate-50">
+                {/* Initial, name and email */}
+                <td className="px-6 py-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 font-semibold uppercase text-blue-700">
+                      {user.name?.charAt(0)}
+                    </div>
+                    <div>
+                      <p className="font-medium text-slate-900">{user.name}</p>
+                      <p className="text-slate-500">{user.email}</p>
+                    </div>
+                  </div>
+                </td>
+
+                <td className="px-6 py-4 text-slate-600">
                   {user.role === ROLE.INSTRUCTOR ? "Instructor" : "Student"}
                 </td>
-                <td className="py-3 pr-4">
-                  {user.status === 1 ? "Active" : "Inactive"}
+
+                {/* Status badge */}
+                <td className="px-6 py-4">
+                  <span
+                    className={`rounded-full px-2.5 py-1 text-xs font-medium ${
+                      user.status === 1
+                        ? "bg-green-50 text-green-700"
+                        : "bg-red-50 text-red-700"
+                    }`}
+                  >
+                    {user.status === 1 ? "Active" : "Inactive"}
+                  </span>
                 </td>
-                <td className="py-3">
+
+                <td className="px-6 py-4 text-right">
                   <button
                     type="button"
-                    onClick={() => {
-                      handleStatus(user);
-                    }}
-                    className="cursor-pointer rounded-lg border border-slate-200 px-3 py-1 text-blue-600 hover:bg-slate-50"
+                    onClick={() => handleStatus(user)}
+                    className={`cursor-pointer rounded-lg border px-3 py-1.5 text-sm font-medium ${
+                      user.status === 1
+                        ? "border-red-200 text-red-600 hover:bg-red-50"
+                        : "border-green-200 text-green-700 hover:bg-green-50"
+                    }`}
                   >
                     {user.status === 1 ? "Deactivate" : "Activate"}
                   </button>
@@ -101,7 +132,9 @@ function UsersList() {
       </div>
 
       {users.length === 0 && (
-        <p className="mt-3 text-sm text-slate-500">No users yet.</p>
+        <p className="px-6 py-8 text-center text-sm text-slate-500">
+          No users yet.
+        </p>
       )}
     </div>
   );
