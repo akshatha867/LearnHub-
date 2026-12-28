@@ -63,18 +63,19 @@ export default router.put(
             }
             details.difficulty = difficulty;
           }
+          if (req.file) {
+            details.thumbnail = req.file.filename;
+          }
 
           if (details.status === COURSE_STATUS.APPROVED) {
             details.status = COURSE_STATUS.PENDING;
-          }
-          if (req.file) {
-            details.thumbnail = req.file.filename;
           }
 
           await details.save();
 
           return send(res, RESPONSE.SUCCESS, details);
         } catch (error) {
+          console.log("Edit course", error);
           return send(res, RESPONSE.ERROR);
         }
       });
