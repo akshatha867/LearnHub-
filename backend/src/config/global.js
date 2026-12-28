@@ -31,4 +31,8 @@ export const RESPONSE = {
     code: 204,
     message: "Please fill all fields",
   },
+  MULTER_ERROR: {
+    code: 205,
+    message: "File upload error",
+  },
 };
