@@ -8,10 +8,12 @@ import InstructorDashboard from "./pages/dashboards/InstructorDashboard";
 import StudentDashboard from "./pages/dashboards/StudentDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { ROLE } from "./utils/constants.js";
+import { ToastContainer } from "react-toastify";
 
 function App() {
   return (
     <BrowserRouter>
+      <ToastContainer />
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
