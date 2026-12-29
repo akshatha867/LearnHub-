@@ -6,6 +6,12 @@ import { BookOpen, PlusCircle, GraduationCap } from "lucide-react";
 
 function InstructorDashboard() {
   const [page, setPage] = useState("home");
+  const [selectedCourse, setSelectedCourse] = useState(null);
+
+  let handleEdit = (course) => {
+    setSelectedCourse(course);
+    setPage("editCourse");
+  };
   return (
     <div className="min-h-screen bg-slate-50 md:flex">
       {/* Sidebar */}
@@ -66,8 +72,9 @@ function InstructorDashboard() {
               </p>
             </div>
           )}
-          {page === "myCourses" && <MyCourses />}
+          {page === "myCourses" && <MyCourses onEdit={handleEdit} />}
           {page === "createCourses" && <CourseForm />}
+          {page === "editCourse" && <CourseForm course={selectedCourse} />}
         </div>
       </main>
     </div>

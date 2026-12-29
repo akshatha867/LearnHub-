@@ -12,7 +12,7 @@ const STATUS_INFO = {
   4: { label: "Rejected", style: "bg-red-100 text-red-800" },
 };
 
-function MyCourses() {
+function MyCourses({ onEdit }) {
   const [courses, setCourses] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -39,6 +39,7 @@ function MyCourses() {
   useEffect(() => {
     getCourses();
   }, []);
+
   const submitCourse = async (id) => {
     setError(""); // remove old error
     try {
@@ -117,6 +118,14 @@ function MyCourses() {
                 <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
                   {course.category} • {course.difficulty}
                 </p>
+                {course.status !== 2 && (
+                  <button
+                    onClick={() => onEdit(course)}
+                    className="mt-3 w-full rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:border-blue-600 hover:text-blue-600"
+                  >
+                    Edit
+                  </button>
+                )}
                 {(course.status === 1 || course.status === 4) && (
                   <button
                     onClick={() => submitCourse(course._id)}

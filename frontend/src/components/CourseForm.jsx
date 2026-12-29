@@ -12,12 +12,12 @@ const CATEGORIES = [
 ];
 const LEVELS = ["Beginner", "Intermediate", "Advanced"];
 
-function CourseForm() {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [overview, setOverview] = useState("");
-  const [category, setCategory] = useState("");
-  const [difficulty, setDifficulty] = useState("");
+function CourseForm({ course }) {
+  const [title, setTitle] = useState(course?.title || "");
+  const [description, setDescription] = useState(course?.description || "");
+  const [overview, setOverview] = useState(course?.overview || "");
+  const [category, setCategory] = useState(course?.category || "");
+  const [difficulty, setDifficulty] = useState(course?.difficulty || "");
   const [thumbnail, setThumbnail] = useState(null);
 
   const [error, setError] = useState("");
@@ -32,28 +32,46 @@ function CourseForm() {
     formData.append("overview", overview);
     formData.append("category", category);
     formData.append("difficulty", difficulty);
-    formData.append("thumbnail", thumbnail);
+    if (thumbnail) {
+      formData.append("thumbnail", thumbnail);
+    }
 
     try {
       let token = localStorage.getItem("user-token");
-      let response = await axios.post(
-        `${base_url}/api/course/createCourse`,
-        formData,
-        { headers: { Authorization: `Bearer ${token}` } },
-      );
+      let config = { headers: { Authorization: `Bearer ${token}` } };
+      let response;
+
+      if (course) {
+        response = await axios.put(
+          `${base_url}/api/course/editCourse/${course._id}`,
+          formData,
+          config,
+        );
+      } else {
+        response = await axios.post(
+          `${base_url}/api/course/createCourse`,
+          formData,
+          { headers: { Authorization: `Bearer ${token}` } },
+        );
+      }
 
       if (response.data.responseCode !== 200) {
         setError(response.data.responseMessage);
         return;
       }
-      toast.success("Course saved as draft");
-      setTitle("");
-      setDescription("");
-      setOverview("");
-      setCategory("");
-      setDifficulty("");
-      setThumbnail(null);
-      e.target.reset();
+
+      if (course) {
+        toast.success("Course updated");
+      } else {
+        toast.success("Course saved as draft");
+        setTitle("");
+        setDescription("");
+        setOverview("");
+        setCategory("");
+        setDifficulty("");
+        setThumbnail(null);
+        e.target.reset();
+      }
     } catch (err) {
       setError(err.message);
     }
@@ -189,7 +207,7 @@ function CourseForm() {
           type="submit"
           className="w-full rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 sm:w-auto"
         >
-          Save as draft
+          {course ? "Save changes" : "Save as draft"}
         </button>
       </form>
     </div>
