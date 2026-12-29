@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { ImageOff } from "lucide-react";
 import { base_url } from "../utils/constants";
+import { toast } from "react-toastify";
 
 // status number -> words and colour (check with constant.js)
 const STATUS_INFO = {
@@ -38,6 +39,27 @@ function MyCourses() {
   useEffect(() => {
     getCourses();
   }, []);
+  const submitCourse = async (id) => {
+    setError(""); // remove old error
+    try {
+      let token = localStorage.getItem("user-token"); // your ID card
+      let response = await axios.put(
+        `${base_url}/api/course/submitCourse/${id}`, // which course
+        {}, // nothing to send
+        { headers: { Authorization: `Bearer ${token}` } },
+      );
+      if (response.data.responseCode !== 200) {
+        // server refused
+        setError(response.data.responseMessage);
+        return;
+      }
+      toast.success("Course submitted for review");
+      getCourses(); // reload the cards
+    } catch (err) {
+      // no reply at all
+      setError(err.message);
+    }
+  };
 
   return (
     <section className="min-h-screen bg-slate-50 p-4 sm:p-8">
@@ -95,6 +117,14 @@ function MyCourses() {
                 <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
                   {course.category} • {course.difficulty}
                 </p>
+                {(course.status === 1 || course.status === 4) && (
+                  <button
+                    onClick={() => submitCourse(course._id)}
+                    className="mt-3 w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                  >
+                    Submit for review
+                  </button>
+                )}
               </div>
             </article>
           ))}
