@@ -1,10 +1,35 @@
 import axios from "axios";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { base_url } from "../utils/constants";
 import { toast } from "react-toastify";
 
 function Sections({ course }) {
   const [title, setTitle] = useState("");
+  const [sections, setSections] = useState([]);
+
+  let getSections = async () => {
+    try {
+      let token = localStorage.getItem("user-token");
+      let response = await axios.get(
+        `${base_url}/api/section/sectionList/${course._id}`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      );
+
+      if (response.data.responseCode === 200) {
+        setSections(response.data.responseData);
+      } else {
+        toast.error(response.data.responseMessage);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
+
+  useEffect(() => {
+    getSections();
+  }, [course._id]);
 
   let handleAddSection = async (e) => {
     e.preventDefault();
@@ -23,6 +48,7 @@ function Sections({ course }) {
       if (response.data.responseCode === 200) {
         toast.success("Section added");
         setTitle("");
+        getSections();
       } else {
         toast.error(response.data.responseMessage);
       }
@@ -64,6 +90,24 @@ function Sections({ course }) {
           Add section
         </button>
       </form>
+      {/* Section list */}
+      {sections.length === 0 ? (
+        <p className="text-sm text-slate-500">
+          No sections yet. Add your first one above.
+        </p>
+      ) : (
+        <ul className="space-y-3">
+          {sections.map((section) => (
+            <li
+              key={section._id}
+              className="rounded-xl border border-slate-200 bg-white p-4"
+            >
+              <p className="text-sm text-slate-500">Section {section.order}</p>
+              <p className="font-medium text-slate-900">{section.title}</p>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
