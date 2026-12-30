@@ -58,6 +58,51 @@ function Sections({ course }) {
     }
   };
 
+  let handleDelete = async (id) => {
+    if (!window.confirm("Delete this section?")) return;
+
+    try {
+      let token = localStorage.getItem("user-token");
+      let response = await axios.delete(
+        `${base_url}/api/section/deleteSection/${id}`,
+        { headers: { Authorization: `Bearer ${token}` } },
+      );
+
+      if (response.data.responseCode === 200) {
+        toast.success("Section deleted");
+        getSections();
+      } else {
+        toast.error(response.data.responseMessage);
+      }
+    } catch (err) {
+      console.log("Delete section", err);
+      toast.error(err.message);
+    }
+  };
+
+  let handleEdit = async (section) => {
+    let newTitle = window.prompt("Edit section title", section.title);
+    if (!newTitle) return;
+
+    try {
+      let token = localStorage.getItem("user-token");
+      let response = await axios.put(
+        `${base_url}/api/section/editSection/${section._id}`,
+        { title: newTitle },
+        { headers: { Authorization: `Bearer ${token}` } },
+      );
+
+      if (response.data.responseCode === 200) {
+        toast.success("Section updated");
+        getSections();
+      } else {
+        toast.error(response.data.responseMessage);
+      }
+    } catch (err) {
+      console.log("Edit section", err);
+      toast.error(err.message);
+    }
+  };
   return (
     <div className="space-y-6">
       {/* Heading */}
@@ -97,13 +142,27 @@ function Sections({ course }) {
         </p>
       ) : (
         <ul className="space-y-3">
-          {sections.map((section) => (
+          {sections.map((section, index) => (
             <li
               key={section._id}
               className="rounded-xl border border-slate-200 bg-white p-4"
             >
-              <p className="text-sm text-slate-500">Section {section.order}</p>
+              <p className="text-sm text-slate-500">Section {index + 1}</p>
               <p className="font-medium text-slate-900">{section.title}</p>
+              <button
+                type="button"
+                onClick={() => handleEdit(section)}
+                className="mt-3 mr-2 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-900 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDelete(section._id)}
+                className="mt-3 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-900 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              >
+                Delete
+              </button>
             </li>
           ))}
         </ul>
