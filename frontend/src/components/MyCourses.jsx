@@ -12,7 +12,7 @@ const STATUS_INFO = {
   4: { label: "Rejected", style: "bg-red-100 text-red-800" },
 };
 
-function MyCourses({ onEdit }) {
+function MyCourses({ onEdit, onSections }) {
   const [courses, setCourses] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -126,6 +126,13 @@ function MyCourses({ onEdit }) {
                     Edit
                   </button>
                 )}
+
+                <button
+                  onClick={() => onSections(course)}
+                  className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                >
+                  Manage Sections
+                </button>
                 {(course.status === 1 || course.status === 4) && (
                   <button
                     onClick={() => submitCourse(course._id)}

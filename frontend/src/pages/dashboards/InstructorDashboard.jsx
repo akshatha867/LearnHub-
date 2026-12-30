@@ -3,6 +3,7 @@ import LogoutButton from "../../components/LogoutButton";
 import MyCourses from "../../components/MyCourses";
 import CourseForm from "../../components/CourseForm";
 import { BookOpen, PlusCircle, GraduationCap } from "lucide-react";
+import Sections from "../../components/Sections";
 
 function InstructorDashboard() {
   const [page, setPage] = useState("home");
@@ -72,9 +73,18 @@ function InstructorDashboard() {
               </p>
             </div>
           )}
-          {page === "myCourses" && <MyCourses onEdit={handleEdit} />}
+          {page === "myCourses" && (
+            <MyCourses
+              onEdit={handleEdit}
+              onSections={(course) => {
+                setSelectedCourse(course);
+                setPage("sections");
+              }}
+            />
+          )}
           {page === "createCourses" && <CourseForm />}
           {page === "editCourse" && <CourseForm course={selectedCourse} />}
+          {page === "sections" && <Sections course={selectedCourse} />}
         </div>
       </main>
     </div>
